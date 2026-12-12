@@ -12,3 +12,5 @@
 ## ローカルで確認
 
 `index.html` をブラウザで直接開けば表示できます。
+
+- デプロイ: GitHub main ブランチへの push で Netlify が自動公開

@@ -768,6 +768,111 @@ body {
   outline-offset: 2px;
 }
 
+/* ===================================================================
+   配色调整：紫红 / 天蓝 / 紫色（半透明）
+   =================================================================== */
+
+/* 卡片展开箭头：放大一倍 + 紫红色 */
+.exercise-card-header .card-arrow {
+  font-size: 20px;
+  line-height: 1;
+  color: #C2255C;
+  margin-left: 6px;
+  text-shadow: 0 1px 2px rgba(194,37,92,0.25);
+}
+.exercise-card.open .exercise-card-header .card-arrow {
+  color: #A81E4E;
+}
+
+/* 指導動画：天蓝色半透明 */
+.video-nav-btn.guide {
+  --edge: rgba(18,92,150,0.85);
+  --glow: rgba(18,92,150,0.28);
+  background: linear-gradient(180deg, rgba(116,201,255,0.88) 0%, rgba(52,150,220,0.78) 52%, rgba(30,118,182,0.84) 100%);
+  color: #fff;
+}
+
+/* 功理動画：紫红色半透明 */
+.video-nav-btn.theory {
+  --edge: rgba(124,24,62,0.85);
+  --glow: rgba(124,24,62,0.28);
+  background: linear-gradient(180deg, rgba(238,120,162,0.88) 0%, rgba(192,54,106,0.78) 52%, rgba(158,30,82,0.84) 100%);
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.25);
+}
+
+/* 完全版動画 大按钮：紫色渐变半透明 */
+.video-white-btn {
+  --edge: rgba(52,20,86,0.9);
+  --glow: rgba(70,28,116,0.38);
+  background: linear-gradient(180deg, rgba(174,110,228,0.86) 0%, rgba(124,60,182,0.8) 48%, rgba(88,38,138,0.86) 100%);
+}
+.video-white-btn:hover {
+  background: linear-gradient(180deg, rgba(188,128,240,0.9) 0%, rgba(136,72,192,0.84) 48%, rgba(96,44,148,0.9) 100%);
+}
+
+/* 回到顶部按钮：紫色渐变半透明 */
+.scroll-top {
+  background: linear-gradient(180deg, rgba(174,110,228,0.88) 0%, rgba(124,60,182,0.82) 55%, rgba(88,38,138,0.88) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.45),
+    inset 0 -2px 0 rgba(0,0,0,0.15),
+    0 4px 0 rgba(52,20,86,0.9),
+    0 8px 16px rgba(70,28,116,0.4);
+}
+.scroll-top:hover {
+  background: linear-gradient(180deg, rgba(188,128,240,0.92) 0%, rgba(136,72,192,0.86) 55%, rgba(96,44,148,0.92) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.5),
+    inset 0 -2px 0 rgba(0,0,0,0.15),
+    0 6px 0 rgba(52,20,86,0.9),
+    0 11px 20px rgba(70,28,116,0.45);
+}
+
+/* 顶部导航：浅色立体按钮 + 半透明紫红色文字 */
+.top-nav-btn {
+  --edge: rgba(176,42,94,0.3);
+  color: rgba(176,42,94,0.92);
+  text-shadow: none;
+  background: linear-gradient(180deg, rgba(255,255,255,0.96) 0%, rgba(253,244,249,0.92) 55%, rgba(247,230,240,0.94) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.95),
+    inset 0 -1px 0 rgba(176,42,94,0.10),
+    0 2px 0 rgba(176,42,94,0.26),
+    0 4px 8px rgba(0,0,0,0.22);
+}
+.top-nav-btn:hover,
+.top-nav-btn.active {
+  color: rgba(150,26,78,0.98);
+  background: linear-gradient(180deg, rgba(255,242,248,0.98) 0%, rgba(250,214,232,0.95) 55%, rgba(243,186,214,0.96) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,1),
+    inset 0 -1px 0 rgba(176,42,94,0.15),
+    0 2px 0 rgba(176,42,94,0.38),
+    0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* Hero 里的「新サイト」按钮：浅底 + 紫红渐变文字 */
+.hero-nav-btn.nav-site {
+  --edge: rgba(176,42,94,0.32);
+  --glow: rgba(176,42,94,0.25);
+  background: linear-gradient(180deg, rgba(255,255,255,0.97) 0%, rgba(253,242,248,0.94) 52%, rgba(246,226,238,0.96) 100%);
+  box-shadow:
+    inset 0 2px 0 rgba(255,255,255,0.98),
+    inset 0 -2px 0 rgba(176,42,94,0.10),
+    0 5px 0 var(--edge),
+    0 9px 16px var(--glow);
+}
+.hero-nav-btn.nav-site .nav-label {
+  background: linear-gradient(135deg, #E0457B 0%, #B02A5B 48%, #7B2D8E 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  opacity: 1;
+  letter-spacing: 0.02em;
+}
+
 </style>
 </head>
 <body>
@@ -806,6 +911,9 @@ body {
     </a>
     <a class="hero-nav-btn nav-salon" href="#salon">
       <span class="nav-label">サロン情報</span>
+    </a>
+    <a class="hero-nav-btn nav-site" href="https://wmz789.github.io/hachidankin-nagoya/" target="_blank" rel="noopener">
+      <span class="nav-label">新サイト</span>
     </a>
   </div>
 </section>
@@ -1296,23 +1404,7 @@ body {
 <section class="salon-section" id="salon">
   <h2 class="section-title">サロン活動情報</h2>
   <div class="salon-card">
-    <div class="salon-card-header">八段錦講演会情報</div>
-    <div class="salon-event">
-      <span class="salon-event-badge"> upcoming </span>
-      <div class="salon-event-title">八段錦気功講演会</div>
-      <div class="salon-event-row">
-        <span class="row-icon">&#128197;</span>
-        <span class="row-text"><strong>日時：</strong>2026年7月19日（日）10:00〜</span>
-      </div>
-      <div class="salon-event-row">
-        <span class="row-icon">&#128205;</span>
-        <span class="row-text"><strong>会場：</strong>東区東桜コミュニティセンター</span>
-      </div>
-      <div class="salon-event-row">
-        <span class="row-icon">&#127908;</span>
-        <span class="row-text"><strong>講演者：</strong>清水明</span>
-      </div>
-    </div>
+    <div class="salon-card-header">《東桜学区コミュニティセンター》</div>
   </div>
 </section>
 

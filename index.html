@@ -973,6 +973,83 @@ body {
   .salon-link-btn { padding: 20px 14px; }
 }
 
+/* ===================================================================
+   统一横向排版：卡片标题不再逐字竖排 + 桌面端内容统一宽度
+   =================================================================== */
+
+/* 卡片头部改为网格：编号 | 标题 | 箭头，副标题落在标题下方 */
+.exercise-card-header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "num title arrow"
+    ".   sub   sub";
+  align-items: center;
+  column-gap: 10px;
+  row-gap: 2px;
+}
+.exercise-card-header .exercise-num {
+  grid-area: num;
+  justify-self: start;
+}
+.exercise-card-header .exercise-title {
+  grid-area: title;
+  min-width: 0;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+}
+.exercise-card-header .exercise-subtitle {
+  grid-area: sub;
+  margin-left: 0;
+  white-space: normal;
+  line-height: 1.4;
+}
+.exercise-card-header .card-arrow {
+  grid-area: arrow;
+  justify-self: end;
+  margin-left: 0;
+}
+
+/* 视频按钮前的播放三角形（80% 红色透明） */
+.video-nav-btn .vnb-text::before {
+  content: "";
+  display: inline-block;
+  width: 0;
+  height: 0;
+  margin-right: 9px;
+  vertical-align: middle;
+  position: relative;
+  top: -1px;
+  border-left: 13px solid rgba(255, 34, 34, 0.8);
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+  filter: drop-shadow(0 1px 1px rgba(0,0,0,0.25));
+}
+
+/* 桌面/平板端：所有区块统一到同一列宽，横向排版不拉满整屏 */
+@media (min-width: 768px) {
+  .section,
+  .salon-section,
+  .meridian-section {
+    max-width: 920px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .video-section > div {
+    max-width: 920px;
+    width: 100%;
+  }
+  .top-nav {
+    padding-left: max(12px, calc((100% - 920px) / 2));
+    padding-right: max(12px, calc((100% - 920px) / 2));
+  }
+  .footer > * {
+    max-width: 920px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
 </style>
 </head>
 <body>

@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=28bb9699-5a63-480f-a399-621516618f5f
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5">
+<meta name="description" content="健身気功八段錦館 - 八段錦気功の完全ガイド">
+<title>健身気功八段錦館</title>
+<link rel="preload" as="image" href="images/img-01.webp" fetchpriority="high">
+<style>
+*{ margin:0; padding:0; box-sizing:border-box; }
+:root {
+  --primary: #2E7D6E;
+  --primary-dark: #1B5E50;
+  --primary-light: #4DB6AC;
+  --accent: #C8A96E;
+  --accent-light: #E8D5A8;
+  --bg: #F5F1EB;
+  --card-bg: #FFFFFF;
+  --text: #333333;
+  --text-light: #666666;
+  --text-lighter: #999999;
+  --shadow: 0 2px 12px rgba(0,0,0,0.08);
+  --shadow-lg: 0 4px 24px rgba(0,0,0,0.12);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --transition: 0.3s ease;
+}
+html { scroll-behavior: smooth; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+  background: #1a3d35 url("images/img-01.webp") no-repeat center center fixed;
+  background-size: cover;
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---- Top Nav ---- */
+.top-nav {
+  position: fixed; top:0; left:0; right:0; z-index:100;
+  background: rgba(0,0,0,0.35);
+  backdrop-filter: blur(8px);
+  display: flex; align-items: center;
+  height: 52px; padding: 0 12px;
+  box-shadow: 0 1px 8px rgba(0,0,0,0.15);
+}
+.top-nav-title {
+  font-size: 15px; font-weight: 700; color: #fff;
+  white-space: nowrap; margin-right: auto;
+}
+.top-nav-btns { display: flex; gap: 4px; }
+.top-nav-btn {
+  background: none; border: none; color: rgba(255,255,255,0.8);
+  font-size: 12px; font-weight: 500; padding: 6px 10px;
+  border-radius: 6px; cursor: pointer; transition: var(--transition);
+  white-space: nowrap;
+}
+.top-nav-btn:hover, .top-nav-btn.active {
+  color: #fff; background: rgba(255,255,255,0.15);
+}
+.spacer { height: 52px; }
+
+/* ---- Hero ---- */
+.hero {
+  position: relative;
+  background: rgba(0,0,0,0.25);
+  padding: 40px 20px 32px;
+  text-shadow: 0 1px 6px rgba(0,0,0,0.4);
+  text-align: center; color: #fff;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0; z-index: 0;
+  background: inherit;
+  filter: blur(2px);
+}
+.hero > * { position: relative; z-index: 1; }
+.hero-title {
+  font-size: 34px; font-weight: 800;
+  letter-spacing: 0.08em; margin-bottom: 10px;
+  text-shadow: 0 3px 12px rgba(0,0,0,0.35);
+}
+.hero-sub {
+  font-size: 16px; opacity: 0.9;
+  margin-bottom: 28px; font-weight: 400;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.25);
+}
+.hero-nav {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 10px; max-width: 400px; margin: 0 auto;
+}
+.hero-nav-btn {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 16px 12px;
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(4px);
+  border: 1.5px solid rgba(255,255,255,0.25);
+  border-radius: var(--radius);
+  color: #fff; font-size: 15px; font-weight: 600;
+  cursor: pointer; transition: var(--transition);
+  text-decoration: none;
+  min-height: 56px;
+}
+.hero-nav-btn:hover {
+  background: rgba(255,255,255,0.25);
+  transform: translateY(-2px);
+}
+.hero-nav-btn .nav-icon { display: none; }
+.hero-nav-btn .nav-num { display: none; }
+.hero-nav-btn .nav-label {
+  font-size: 15px; opacity: 0.95; font-weight: 700;
+}
+.hero-nav-btn.nav-salon {
+  background: rgba(200,169,110,0.2);
+  border-color: rgba(200,169,110,0.5);
+}
+
+/* ---- Section ---- */
+.section {
+  padding: 28px 16px 16px;
+  background: transparent !important;
+}
+.section-title {
+  font-size: 18px; font-weight: 700; color: var(--primary-dark);
+  margin-bottom: 16px; padding-left: 12px;
+  border-left: 4px solid var(--accent);
+}
+
+/* ---- About ---- */
+.about-text {
+  background: rgba(255,255,255,0.88); border-radius: var(--radius);
+  padding: 20px; box-shadow: var(--shadow);
+  font-size: 14px; color: var(--text-light);
+  line-height: 1.8;
+  backdrop-filter: blur(3px);
+}
+.about-text strong { color: var(--primary); }
+
+/* ---- Exercises ---- */
+.exercise-card {
+  background: rgba(255,255,255,0.88); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-bottom: 12px;
+  overflow: hidden; transition: var(--transition);
+  backdrop-filter: blur(3px);
+}
+.exercise-card:hover { box-shadow: var(--shadow-lg); }
+.exercise-card-header {
+  display: flex; align-items: center; gap: 10px;
+  padding: 14px 16px; cursor: pointer;
+  transition: background var(--transition);
+}
+.exercise-card-header:hover { background: rgba(46,125,110,0.04); }
+.exercise-num {
+  background: var(--primary); color: #fff;
+  font-size: 11px; font-weight: 700;
+  padding: 3px 8px; border-radius: 4px;
+  white-space: nowrap;
+}
+.exercise-title {
+  font-size: 14px; font-weight: 700; color: var(--text);
+}
+.exercise-subtitle {
+  font-size: 11px; color: var(--text-lighter);
+  margin-left: auto; white-space: nowrap;
+}
+.card-arrow {
+  font-size: 10px; color: var(--text-lighter);
+  transition: transform 0.3s;
+  margin-left: 4px;
+}
+.exercise-card.open .card-arrow { transform: rotate(180deg); }
+.exercise-card-body {
+  display: none; padding: 0 16px 16px;
+  border-top: 1px solid #f0ebe3;
+}
+.exercise-card.open .exercise-card-body { display: block; }
+.exercise-img-wrap {
+  text-align: center; margin: 16px 0;
+}
+.exercise-img-wrap img {
+  max-width: 100%; max-height: 280px;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+.exercise-info, .exercise-effect, .exercise-detail {
+  margin-bottom: 12px;
+}
+.exercise-info h4, .exercise-effect h4, .exercise-detail h4 {
+  font-size: 13px; font-weight: 700; color: var(--primary);
+  margin-bottom: 6px;
+}
+.exercise-info ul {
+  padding-left: 18px; font-size: 13px; color: var(--text-light);
+}
+.exercise-info li { margin-bottom: 3px; }
+.exercise-effect p, .exercise-detail p {
+  font-size: 13px; color: var(--text-light); line-height: 1.7;
+}
+
+/* ---- Video Nav Bar (per exercise card) ---- */
+.video-nav-bar {
+  display: flex; gap: 8px;
+  margin: 0 0 14px; padding: 0;
+}
+.video-nav-btn {
+  flex: 1; display: flex; align-items: center; justify-content: center;
+  gap: 6px; padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  text-decoration: none; font-size: 14px; font-weight: 700;
+  transition: var(--transition);
+}
+.video-nav-btn .vnb-icon { display: none; }
+.video-nav-btn .vnb-text {
+  white-space: nowrap;
+  font-size: 15px; font-weight: 700;
+}
+.video-nav-btn.guide {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+  color: #fff;
+}
+.video-nav-btn.guide:hover {
+  opacity: 0.9; transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(46,125,110,0.3);
+}
+.video-nav-btn.theory {
+  background: linear-gradient(135deg, var(--accent) 0%, #B8944E 100%);
+  color: #fff;
+}
+.video-nav-btn.theory:hover {
+  opacity: 0.9; transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(200,169,110,0.3);
+}
+
+/* ---- Video ---- */
+.video-section {
+  padding: 0;
+  margin: 0;
+  min-height: 100vh;
+  background: url("images/img-02.webp") no-repeat center center;
+  background-size: cover;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.video-section .section-title {{
+  position: absolute;
+  top: 20px; left: 50%;
+  transform: translateX(-50%);
+  color: #fff;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+  border-left: none;
+  padding: 0 16px;
+  font-size: 20px;
+  z-index: 2;
+}}
+.video-section .video-desc {{
+  display: none;
+}}
+.video-embed {
+  position: relative; width: 100%; padding-bottom: 56.25%;
+  border-radius: var(--radius); overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+.video-embed iframe {
+  position: absolute; top:0; left:0;
+  width: 100%; height: 100%; border: none;
+}
+.video-desc {
+  margin-top: 16px; font-size: 13px; color: var(--text-light);
+  line-height: 1.7;
+}
+
+/* ---- Guidance ---- */
+.guidance-list {
+  background: rgba(255,255,255,0.88); border-radius: var(--radius);
+  box-shadow: var(--shadow); overflow: hidden;
+  backdrop-filter: blur(3px);
+}
+.guidance-item {
+  padding: 16px; border-bottom: 1px solid #f0ebe3;
+}
+.guidance-item:last-child { border-bottom: none; }
+.guidance-item h4 {
+  font-size: 14px; font-weight: 700; color: var(--primary);
+  margin-bottom: 6px;
+}
+.guidance-item p {
+  font-size: 13px; color: var(--text-light); line-height: 1.7;
+}
+
+/* ---- Salon ---- */
+.salon-section { padding: 28px 16px 16px; }
+.salon-card {
+  background: rgba(255,248,231,0.9);
+  border-radius: var(--radius); overflow: hidden;
+  box-shadow: var(--shadow); border: 1px solid var(--accent-light);
+  backdrop-filter: blur(3px);
+}
+.salon-card-header {
+  background: linear-gradient(90deg, var(--accent) 0%, #B8944E 100%);
+  color: #fff; padding: 16px 20px;
+  font-size: 16px; font-weight: 700;
+}
+.salon-event { padding: 20px; }
+.salon-event-title {
+  font-size: 18px; font-weight: 700;
+  color: var(--text); margin-bottom: 16px;
+  padding-bottom: 10px; border-bottom: 2px solid var(--accent-light);
+}
+.salon-event-badge {
+  display: inline-block;
+  background: var(--accent); color: #fff;
+  font-size: 11px; font-weight: 700;
+  padding: 3px 10px; border-radius: 20px;
+  margin-bottom: 12px;
+}
+.salon-event-row {
+  display: flex; align-items: flex-start;
+  margin-bottom: 10px; font-size: 14px;
+}
+.salon-event-row .row-icon {
+  font-size: 16px; margin-right: 8px; flex-shrink: 0;
+  margin-top: 1px;
+}
+.salon-event-row .row-text {
+  color: var(--text-light); line-height: 1.6;
+}
+.salon-event-row .row-text strong {
+  color: var(--text);
+}
+
+/* ---- Footer ---- */
+.footer {
+  background: var(--primary-dark); color: rgba(255,255,255,0.7);
+  text-align: center; padding: 24px 16px;
+  font-size: 12px; line-height: 1.8;
+}
+.footer-title {
+  font-size: 14px; font-weight: 700; color: #fff;
+  margin-bottom: 8px;
+}
+
+/* ---- Scroll indicator ---- */
+.scroll-top {
+  position: fixed; bottom: 20px; right: 20px;
+  width: 40px; height: 40px;
+  background: var(--primary); color: #fff;
+  border: none; border-radius: 50%;
+  font-size: 18px; cursor: pointer;
+  box-shadow: var(--shadow-lg);
+  display: none; z-index: 90;
+  transition: var(--transition);
+}
+.scroll-top:hover { background: var(--primary-dark); }
+
+/* ---- Responsive ---- */
+@media (min-width: 768px) {
+  .hero { padding: 48px 32px 36px; }
+  .hero-title { font-size: 32px; }
+  .section { padding: 36px 32px 24px; }
+  .hero-nav { max-width: 500px; gap: 12px; }
+  .hero-nav-btn { padding: 18px 12px; }
+}
+
+
+
+
+/* ---- 图5白色导航按钮 ---- */
+.video-white-btns {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-top: 60px;
+}
+.video-white-btn {
+  display: inline-block;
+  padding: 14px 36px;
+  background: rgba(255,255,255,0.92);
+  color: #1B5E50;
+  font-size: 16px;
+  font-weight: 700;
+  border-radius: 30px;
+  text-decoration: none;
+  letter-spacing: 0.08em;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+  transition: all 0.3s ease;
+  backdrop-filter: blur(4px);
+  border: 1.5px solid rgba(255,255,255,0.6);
+}
+.video-white-btn:hover {
+  background: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+}
+@media (min-width: 768px) {
+  .video-white-btn { font-size: 18px; padding: 16px 48px; }
+}
+
+
+
+/* ===== Meridian Section ===== */
+.meridian-section { padding: 28px 16px 16px; }
+.meridian-section .section-title { margin-bottom: 20px; }
+.meridian-group { margin-bottom: 20px; }
+.meridian-group-title {
+  font-size: 17px; font-weight: 700;
+  color: var(--accent);
+  margin: 16px 0 10px;
+  padding: 6px 14px;
+  background: rgba(200,169,110,0.12);
+  border-radius: 8px;
+  border-left: 4px solid var(--accent);
+}
+.meridian-subgroup-title {
+  font-size: 15px; font-weight: 700;
+  color: var(--text);
+  margin: 12px 0 6px;
+  padding-left: 8px;
+}
+.meridian-links {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+@media (max-width: 480px) {
+  .meridian-links { grid-template-columns: 1fr; }
+}
+.meridian-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: rgba(255,255,255,0.7);
+  border: 1px solid rgba(200,169,110,0.3);
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+.meridian-link:hover {
+  background: rgba(200,169,110,0.15);
+  border-color: var(--accent);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(200,169,110,0.2);
+}
+.meridian-link .meridian-play {
+  font-size: 16px;
+  color: #c0392b;
+  flex-shrink: 0;
+}
+.meridian-link .meridian-name {
+  flex: 1;
+}
+.hero-nav-btn.nav-meridian {
+  background: rgba(46,139,87,0.2);
+  border-color: rgba(46,139,87,0.5);
+}
+
+/* ===================================================================
+   立体渐变按钮（3D Gradient Buttons）
+   覆盖导航、视频链接等所有按钮：顶部高光 + 渐变体积 + 底部厚度 + 投影
+   =================================================================== */
+.hero-nav-btn,
+.video-nav-btn,
+.video-white-btn,
+.meridian-link,
+.top-nav-btn {
+  position: relative;
+  border: none;
+  overflow: hidden;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  will-change: transform;
+}
+
+/* 顶部光泽（让按钮看起来是有弧度的立体面） */
+.hero-nav-btn::after,
+.video-nav-btn::after,
+.video-white-btn::after {
+  content: "";
+  position: absolute;
+  left: 5px; right: 5px; top: 3px;
+  height: 42%;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 12px 12px 60% 60% / 10px 10px 100% 100%;
+  background: linear-gradient(180deg,
+              rgba(255,255,255,0.48) 0%,
+              rgba(255,255,255,0.13) 55%,
+              rgba(255,255,255,0) 100%);
+}
+
+.hero-nav-btn > *,
+.video-nav-btn > *,
+.video-white-btn > *,
+.meridian-link > *,
+.top-nav-btn > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* ---- Hero 导航按钮 ---- */
+.hero-nav-btn {
+  --g-top: #5AC8B4;
+  --g-mid: #2E9D8B;
+  --g-bot: #1E7A6B;
+  --edge: #14544A;
+  --glow: rgba(20,84,74,0.45);
+  border-radius: 14px;
+  color: #fff;
+  letter-spacing: 0.04em;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.35);
+  background: linear-gradient(180deg, var(--g-top) 0%, var(--g-mid) 52%, var(--g-bot) 100%);
+  box-shadow:
+    inset 0 2px 0 rgba(255,255,255,0.55),
+    inset 0 -2px 0 rgba(0,0,0,0.16),
+    0 5px 0 var(--edge),
+    0 9px 16px var(--glow);
+  transition: transform 0.13s ease, box-shadow 0.13s ease, filter 0.2s ease;
+}
+.hero-nav-btn:hover {
+  transform: translateY(-2px);
+  filter: saturate(1.08) brightness(1.05);
+  box-shadow:
+    inset 0 2px 0 rgba(255,255,255,0.6),
+    inset 0 -2px 0 rgba(0,0,0,0.16),
+    0 7px 0 var(--edge),
+    0 13px 22px var(--glow);
+}
+.hero-nav-btn:active {
+  transform: translateY(4px);
+  box-shadow:
+    inset 0 2px 0 rgba(255,255,255,0.35),
+    inset 0 -1px 0 rgba(0,0,0,0.22),
+    0 1px 0 var(--edge),
+    0 3px 7px var(--glow);
+}
+
+.hero-nav-btn.nav-meridian {
+  --g-top: #79CE8C;
+  --g-mid: #3FAE68;
+  --g-bot: #2A8A52;
+  --edge: #1D6438;
+  --glow: rgba(29,100,56,0.45);
+  background: linear-gradient(180deg, var(--g-top) 0%, var(--g-mid) 52%, var(--g-bot) 100%);
+}
+
+.hero-nav-btn.nav-salon {
+  --g-top: #F7E7BC;
+  --g-mid: #DCC08A;
+  --g-bot: #C0A063;
+  --edge: #8E7038;
+  --glow: rgba(142,112,56,0.42);
+  color: #4A3813;
+  text-shadow: 0 1px 0 rgba(255,255,255,0.55);
+  background: linear-gradient(180deg, var(--g-top) 0%, var(--g-mid) 52%, var(--g-bot) 100%);
+}
+
+/* ---- 每个招式内的「指導動画 / 功理動画」按钮 ---- */
+.video-nav-btn {
+  --g-top: #5FCBB6;
+  --g-mid: #2E9D8B;
+  --g-bot: #1F7A69;
+  --edge: #14544A;
+  --glow: rgba(20,84,74,0.35);
+  border-radius: 12px;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+  background: linear-gradient(180deg, var(--g-top) 0%, var(--g-mid) 52%, var(--g-bot) 100%);
+  box-shadow:
+    inset 0 2px 0 rgba(255,255,255,0.5),
+    inset 0 -2px 0 rgba(0,0,0,0.15),
+    0 4px 0 var(--edge),
+    0 7px 13px var(--glow);
+  transition: transform 0.13s ease, box-shadow 0.13s ease, filter 0.2s ease;
+}
+.video-nav-btn.guide {
+  background: linear-gradient(180deg, var(--g-top) 0%, var(--g-mid) 52%, var(--g-bot) 100%);
+  color: #fff;
+}
+.video-nav-btn.theory {
+  --g-top: #F4E0AC;
+  --g-mid: #D9B877;
+  --g-bot: #BC9852;
+  --edge: #8A6A32;
+  --glow: rgba(138,106,50,0.35);
+  color: #42320F;
+  text-shadow: 0 1px 0 rgba(255,255,255,0.5);
+  background: linear-gradient(180deg, var(--g-top) 0%, var(--g-mid) 52%, var(--g-bot) 100%);
+}
+.video-nav-btn:hover {
+  transform: translateY(-2px);
+  opacity: 1;
+  filter: saturate(1.08) brightness(1.05);
+  box-shadow:
+    inset 0 2px 0 rgba(255,255,255,0.55),
+    inset 0 -2px 0 rgba(0,0,0,0.15),
+    0 6px 0 var(--edge),
+    0 11px 18px var(--glow);
+}
+.video-nav-btn:active {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 2px 0 rgba(255,255,255,0.32),
+    inset 0 -1px 0 rgba(0,0,0,0.2),
+    0 1px 0 var(--edge),
+    0 3px 6px var(--glow);
+}
+
+/* ---- 完全版動画 大按钮 ---- */
+.video-white-btn {
+  --edge: #0F443A;
+  --glow: rgba(15,68,58,0.45);
+  border-radius: 40px;
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.35);
+  background: linear-gradient(180deg, #6FE0CC 0%, #2FA593 48%, #1B6E5F 100%);
+  box-shadow:
+    inset 0 2px 0 rgba(255,255,255,0.6),
+    inset 0 -3px 0 rgba(0,0,0,0.14),
+    0 8px 0 var(--edge),
+    0 15px 28px var(--glow);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.2s ease;
+}
+.video-white-btn:hover {
+  background: linear-gradient(180deg, #7BE8D5 0%, #35B4A1 48%, #1F7A69 100%);
+  transform: translateY(-3px);
+  box-shadow:
+    inset 0 2px 0 rgba(255,255,255,0.62),
+    inset 0 -3px 0 rgba(0,0,0,0.14),
+    0 11px 0 var(--edge),
+    0 20px 34px var(--glow);
+}
+.video-white-btn:active {
+  transform: translateY(6px);
+  box-shadow:
+    inset 0 2px 0 rgba(255,255,255,0.4),
+    inset 0 -2px 0 rgba(0,0,0,0.2),
+    0 2px 0 var(--edge),
+    0 5px 10px var(--glow);
+}
+
+/* ---- 経絡アップ 链接按钮 ---- */
+.meridian-link {
+  --edge: #DCC9A2;
+  border-radius: 11px;
+  color: #1B5E50;
+  border: 1px solid rgba(200,169,110,0.55);
+  background: linear-gradient(180deg, #FFFFFF 0%, #FBF4E6 58%, #F2E6CE 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.95),
+    inset 0 -2px 0 rgba(200,169,110,0.18),
+    0 3px 0 var(--edge),
+    0 5px 10px rgba(120,95,50,0.16);
+  transition: transform 0.13s ease, box-shadow 0.13s ease, border-color 0.2s ease;
+}
+.meridian-link:hover {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FDF8EC 58%, #F6ECD8 100%);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,1),
+    inset 0 -2px 0 rgba(200,169,110,0.22),
+    0 5px 0 var(--edge),
+    0 9px 16px rgba(120,95,50,0.22);
+}
+.meridian-link:active {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.8),
+    0 1px 0 var(--edge),
+    0 2px 5px rgba(120,95,50,0.2);
+}
+.meridian-link .meridian-play {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  color: #fff;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #E9705F 0%, #C0392B 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.5),
+    0 2px 0 #8E2A1F,
+    0 3px 6px rgba(142,42,31,0.3);
+}
+
+/* ---- 顶部导航按钮 ---- */
+.top-nav-btn {
+  --edge: #164C41;
+  border-radius: 8px;
+  color: #fff;
+  padding: 6px 11px;
+  text-shadow: 0 1px 1px rgba(0,0,0,0.3);
+  background: linear-gradient(180deg, #4FB09C 0%, #2E7D6E 55%, #256A5D 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.42),
+    inset 0 -1px 0 rgba(0,0,0,0.14),
+    0 2px 0 var(--edge),
+    0 4px 8px rgba(0,0,0,0.28);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.top-nav-btn:hover,
+.top-nav-btn.active {
+  color: #3B2E10;
+  text-shadow: 0 1px 0 rgba(255,255,255,0.5);
+  background: linear-gradient(180deg, #F7E7BC 0%, #DCC08A 55%, #C29E5C 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.65),
+    inset 0 -1px 0 rgba(0,0,0,0.1),
+    0 2px 0 #8E7038,
+    0 4px 8px rgba(0,0,0,0.25);
+}
+.top-nav-btn:active {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.35),
+    0 0 0 #164C41;
+}
+
+/* ---- 右下角回到顶部 ---- */
+.scroll-top {
+  background: linear-gradient(180deg, #5AC8B4 0%, #2E7D6E 55%, #1F6759 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.5),
+    inset 0 -2px 0 rgba(0,0,0,0.15),
+    0 4px 0 #14544A,
+    0 8px 16px rgba(20,84,74,0.4);
+  transition: transform 0.13s ease, box-shadow 0.13s ease;
+}
+.scroll-top:hover {
+  background: linear-gradient(180deg, #6FE0CC 0%, #35A392 55%, #237466 100%);
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.55),
+    inset 0 -2px 0 rgba(0,0,0,0.15),
+    0 6px 0 #14544A,
+    0 11px 20px rgba(20,84,74,0.45);
+}
+.scroll-top:active {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.35),
+    0 1px 0 #14544A,
+    0 3px 7px rgba(20,84,74,0.4);
+}
+
+.hero-nav-btn:focus-visible,
+.video-nav-btn:focus-visible,
+.video-white-btn:focus-visible,
+.meridian-link:focus-visible,
+.top-nav-btn:focus-visible {
+  outline: 2px solid var(--accent-light);
+  outline-offset: 2px;
+}
+
+</style>
+</head>
+<body>
+
+<!-- Top Nav -->
+<nav class="top-nav">
+  <span class="top-nav-title">八段錦館</span>
+  <div class="top-nav-btns">
+    <a class="top-nav-btn" href="#about" data-sec="about">概要</a>
+    <a class="top-nav-btn" href="#exercises" data-sec="exercises">功法</a>
+    <a class="top-nav-btn" href="#video" data-sec="video">動画</a>
+    <a class="top-nav-btn" href="#guidance" data-sec="guidance">指導</a>
+    <a class="top-nav-btn" href="#meridian" data-sec="meridian">経絡</a>
+    <a class="top-nav-btn" href="#salon" data-sec="salon">サロン</a>
+  </div>
+</nav>
+
+<div class="spacer"></div>
+
+<!-- Hero -->
+<section class="hero" id="top">
+  <h1 class="hero-title">健身気功八段錦館</h1>
+  <p class="hero-sub">伝統の知恵で心身を健やかに</p>
+  <div class="hero-nav">
+    <a class="hero-nav-btn" href="#about">
+      <span class="nav-label">800年</span>
+    </a>
+    <a class="hero-nav-btn" href="#exercises">
+      <span class="nav-label">8功法</span>
+    </a>
+    <a class="hero-nav-btn" href="https://www.youtube.com/watch?v=RmWVJJfEKho" target="_blank" rel="noopener">
+      <span class="nav-label">完全版動画</span>
+    </a>
+    <a class="hero-nav-btn nav-meridian" href="#meridian">
+      <span class="nav-label">経絡アップ</span>
+    </a>
+    <a class="hero-nav-btn nav-salon" href="#salon">
+      <span class="nav-label">サロン情報</span>
+    </a>
+  </div>
+</section>
+
+<!-- About -->
+<section class="section" id="about">
+  <h2 class="section-title">八段錦について</h2>
+  <div class="about-text">
+    <p><strong>八段錦（はちだんきん）</strong>は、中国に800年以上の歴史を持つ伝統的な気功健康法です。</p>
+    <p style="margin-top:10px">8つの動作（段）から成り、それぞれが身体の異なる部位や臓器に働きかけ、全身のバランスを整えます。動作は簡潔で覚えやすく、短時間で効果的な運動ができるため、幅広い年齢層に親しまれています。</p>
+    <p style="margin-top:10px"><strong>効果：</strong>血行促進、姿勢改善、ストレス軽減、免疫力向上、関節の柔軟性向上、内臓機能の活性化など。</p>
+  </div>
+</section>
+
+<!-- Exercises -->
+<section class="section" id="exercises">
+  <h2 class="section-title">八段錦功法</h2>
+  
+      <div class="exercise-card" id="yobishiki">
+        <div class="exercise-card-header" onclick="toggleCard(this)">
+          <span class="exercise-num">予備式</span>
+          <span class="exercise-title">予備式</span>
+          <span class="exercise-subtitle">準備動作</span>
+          <span class="card-arrow">&#9660;</span>
+        </div>
+        <div class="exercise-card-body">
+          <div class="exercise-img-wrap">
+            <img loading="lazy" src="images/img-03.webp" alt="予備式">
+          </div>
+          
+          <div class="video-nav-bar">
+            <a class="video-nav-btn guide" href="https://www.youtube.com/watch?v=1HhHwxXmKk4&list=PL82jpyeW9yuhnoA15JarUJzHn6FPCE-nD" target="_blank" rel="noopener">
+              <span class="vnb-text">指導動画</span>
+            </a>
+            <a class="video-nav-btn theory" href="https://www.youtube.com/watch?v=Rm7i83W-po8&list=PL82jpyeW9yuhnoA15JarUJzHn6FPCE-nD&index=2" target="_blank" rel="noopener">
+              <span class="vnb-text">功理動画</span>
+            </a>
+          </div>
+          <div class="exercise-info">
+            <h4>動作要領</h4>
+            <ul><li>両足を肩幅に開いて自然に立ちます</li>
+<li>両手は自然に体側に下ろし、リラックスします</li>
+<li>心を落ち着かせ、自然な呼吸をします</li>
+<li>目は前方を静かに見つめます</li></ul>
+          </div>
+          <div class="exercise-effect">
+            <h4>効能</h4>
+            <p>心身の緊張を和らげ、気功の練習に備える基本的な姿勢です。自然な立ち方で、全身の気血の巡りを整えます。</p>
+          </div>
+          <div class="exercise-detail">
+            <h4>詳細解説</h4>
+            <p>予備式は八段錦を行う前の準備動作です。両足を肩幅より少し広めに開き、つま先を正面に向けます。膝を軽く曲げ、骨盤を中立の位置に保ちます。両肩を下げ、胸を張らず、背筋を自然に伸ばします。顎を軽く引き、頭頂を上に引き上げるようにイメージします。この姿勢で3〜5回深呼吸を行い、心身をリラックスさせます。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="exercise-card" id="daishiki1">
+        <div class="exercise-card-header" onclick="toggleCard(this)">
+          <span class="exercise-num">第一式</span>
+          <span class="exercise-title">両手託天理三焦</span>
+          <span class="exercise-subtitle">三焦を整える</span>
+          <span class="card-arrow">&#9660;</span>
+        </div>
+        <div class="exercise-card-body">
+          <div class="exercise-img-wrap">
+            <img loading="lazy" src="images/img-04.webp" alt="両手託天理三焦">
+          </div>
+          
+          <div class="video-nav-bar">
+            <a class="video-nav-btn guide" href="https://www.youtube.com/watch?v=7IB0lAREgZA&list=PL82jpyeW9yuhnoA15JarUJzHn6FPCE-nD&index=3" target="_blank" rel="noopener">
+              <span class="vnb-text">指導動画</span>
+            </a>
+            <a class="video-nav-btn theory" href="https://www.youtube.com/watch?v=qQDbHjyDSa8&list=PL82jpyeW9yuhnoA15JarUJzHn6FPCE-nD&index=4" target="_blank" rel="noopener">
+              <span class="vnb-text">功理動画</span>
+            </a>
+          </div>
+          <div class="exercise-info">
+            <h4>動作要領</h4>
+            <ul><li>両手を下から交差させ、胸前に持ち上げます</li>
+<li>掌を上に向けて天に向かって押し上げます</li>
+<li>両腕を十分に伸ばし、全身を引き上げます</li>
+<li>ゆっくり元の位置に戻します</li></ul>
+          </div>
+          <div class="exercise-effect">
+            <h4>効能</h4>
+            <p>三焦（消化器系・呼吸器系・泌尿器系）の機能を調整し、胸や腹部の気血の巡りを改善します。</p>
+          </div>
+          <div class="exercise-detail">
+            <h4>詳細解説</h4>
+            <p>両手を体の前で交差させ、指を絡ませます。吸いながら両手を胸前に持ち上げ、掌を上に返して天井に向けて押し上げます。この時、視線は手の動きに追従させます。腕を完全に伸ばしたら、息を吐きながら両手を横に開き、ゆっくりと体側に下ろします。これを6〜8回繰り返します。動作はゆっくりと、呼吸に合わせて行います。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="exercise-card" id="daishiki2">
+        <div class="exercise-card-header" onclick="toggleCard(this)">
+          <span class="exercise-num">第二式</span>
+          <span class="exercise-title">左右開弓似射鵰</span>
+          <span class="exercise-subtitle">弓を引く動作</span>
+          <span class="card-arrow">&#9660;</span>
+        </div>
+        <div class="exercise-card-body">
+          <div class="exercise-img-wrap">
+            <img loading="lazy" src="images/img-05.webp" alt="左右開弓似射鵰">
+          </div>
+          
+          <div class="video-nav-bar">
+            <a class="video-nav-btn guide" href="https://www.youtube.com/watch?v=I7B5B2ANA2Q&list=PL82jpyeW9yuhnoA15JarUJzHn6FPCE-nD&index=5" target="_blank" rel="noopener">
+              <span class="vnb-text">指導動画</span>
+            </a>
+            <a class="video-nav-btn theory" href="https://www.youtube.com/watch?v=IYs9-PHL008&list=PL82jpyeW9yuhnoA15JarUJzHn6FPCE-nD&index=6" target="_blank" rel="noopener">
+              <span class="vnb-text">功理動画</span>
+            </a>
+          </div>
+          <div class="exercise-info">
+            <h4>動作要領</h4>
+            <ul><li>膝を曲げて馬歩の姿勢をとります</li>
+<li>両手を胸の前で交差させます</li>
+<li>右手を右に引き、左手は前に押し出します</li>
+<li>左右交互に行います</li></ul>
+          </div>
+          <div class="exercise-effect">
+            <h4>効能</h4>
+            <p>肺の機能を強化し、胸を広げます。肩こりや背中の凝りを改善し、上半身の筋力を向上させます。</p>
+          </div>
+          <div class="exercise-detail">
+            <h4>詳細解説</h4>
+            <p>足を肩幅の2倍程度に広げ、膝を曲げて馬歩の姿勢をとります。両手を胸の前で軽く握り、右手を右側に引きながら、左手を左前方に押し出します。まるで弓を引くように、右手は引く動作、左手は押す動作を意識します。視線は左手の先を見つめます。5秒ほど保持した後、ゆっくりと元の位置に戻り、左右を交代して行います。左右各3〜5回行います。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="exercise-card" id="daishiki3">
+        <div class="exercise-card-header" onclick="toggleCard(this)">
+          <span class="exercise-num">第三式</span>
+          <span class="exercise-title">調理脾胃須単挙</span>
+          <span class="exercise-subtitle">脾胃を調える</span>
+          <span class="card-arrow">&#9660;</span>
+        </div>
+        <div class="exercise-card-body">
+          <div class="exercise-img-wrap">
+            <img loading="lazy" src="images/img-06.webp" alt="調理脾胃須単挙">
+          </div>
+          
+          <div class="video-nav-bar">
+            <a class="video-nav-btn guide" href="https://www.youtube.com/watch?v=lFqv2YYgweA&list=PL82jpyeW9yuhnoA15JarUJzHn6FPCE-nD&index=7" target="_blank" rel="noopener">
+              <span class="vnb-text">指導動画</span>
+            </a>
+            <a class="video-nav-btn theory" href="https://www.youtube.com/watch?v=5O9z7vjlYjk&list=PL82jpyeW9yuhnoA15JarUJzHn6FPCE-nD&index=8" target="_blank" rel="noopener">
+              <span class="vnb-text">功理動画</span>
+            </a>
+          </div>
+          <div class="exercise-info">
+            <h4>動作要領</h4>
+            <ul><li>右手を頭上に上げます</li>
+<li>左手は下に押し下げます</li>
+<li>体を少し引き伸ばすようにします</li>
+<li>左右交互に行います</li></ul>
+          </div>
+          <div class="exercise-effect">
+            <h4>効能</h4>
+            <p>消化器系（脾・胃）の機能を調整し、消化吸収を促進します。内臓下垂の予防にも効果的です。</p>
+          </div>
+          <div class="exercise-detail">
+            <h4>詳細解説</h4>
+            <p>自然立ちの姿勢から、右手をゆっくりと頭上に持ち上げ、掌を上に向けて天井に押し出します。同時に左手は下に向け、力強く押し下げます。この時、体は少し右に傾け、引っ張られるような感覚を味わいます。5秒ほど保持した後、ゆっくりと元の位置に戻り、次は左手を上げ、右手を下げます。左右交互に3〜5回行います。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="exercise-card" id="daishiki4">
+        <div class="exercise-card-header" onclick="toggleCard(this)">
+          <span class="exercise-num">第四式</span>
+          <span class="exercise-title">五労七傷往後瞧</span>
+          <span class="exercise-subtitle">後ろを振り返る</span>
+          <span class="card-arrow">&#9660;</span>
+        </div>
+        <div class="exercise-card-body">
+          <div class="exercise-img-wrap">
+            <img loading="lazy" src="images/img-07.webp" alt="五労七傷往後瞧">
+          </div>
+          
+          <div class="video-nav-bar">
+            <a class="video-nav-btn guide" href="https://www.youtube.com/watch?v=baXW88o-Dn8&list=PL82jpyeW9yuhnoA15JarUJzHn6FPCE-nD&index=9" target="_blank" rel="noopener">
+              <span class="vnb-text">指導動画</span>
+            </a>
+            <a class="video-nav-btn theory" href="https://www.youtube.com/watch?v=shSwDqPpZd0&list=PL82jpyeW9yuhnoA15JarUJzHn6FPCE-nD&index=10" target="_blank" rel="noopener">
+              <span class="vnb-text">功理動画</span>
+            </a>
+          </div>
+          <div class="exercise-info">
+            <h4>動作要領</h4>
+            <ul><li>頭をゆっくり左に回し、後ろを見ます</li>
+<li>次に頭をゆっくり右に回し、後ろを見ます</li>
+<li>肩は動かさずに首だけ回します</li>
+<li>左右交互に行います</li></ul>
+          </div>
+          <div class="exercise-effect">
+            <h4>効能</h4>
+            <p>首・肩の凝りを解消し、脳への血流を改善します。五労七傷（過労による様々な症状）の予防に効果的です。</p>
+          </div>
+          <div class="exercise-detail">
+            <h4>詳細解説</h4>
+            <p>自然立ちの姿勢から、両手を腰に当てます。ゆっくりと頭を左に回転させ、左後方を見つめます。この時、肩は前に出さず、まっすぐ下を向いたままにします。視線は可能な限り遠くを見つめるようにします。3秒ほど保持した後、ゆっくりと正面に戻し、次は右に回転させます。左右交互に3〜5回行います。動作はゆっくりと、呼吸を止めずに行います。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="exercise-card" id="daishiki5">
+        <div class="exercise-card-header" onclick="toggleCard(this)">
+          <span class="exercise-num">第五式</span>
+          <span class="exercise-title">搖頭擺尾去心火</span>
+          <span class="exercise-subtitle">心火を去る</span>
+          <span class="card-arrow">&#9660;</span>
+        </div>
+        <div class="exercise-card-body">
+          <div class="exercise-img-wrap">
+            <img loading="lazy" src="images/img-08.webp" alt="搖頭擺尾去心火">
+          </div>
+          
+          <div class="video-nav-bar">
+            <a class="video-nav-btn guide" href="https://www.youtube.com/watch?v=pNNBAju5T6A&list=PL82jpyeW9yuhnoA15JarUJzHn6FPCE-nD&index=11" target="_blank" rel="noopener">
+              <span class="vnb-text">指導動画</span>
+            </a>
+            <a class="video-nav-btn theory" href="https://www.youtube.com/watch?v=SjBivryl-DQ&list=PL82jpyeW9yuhnoA15JarUJzHn6FPCE-nD&index=12" target="_blank" rel="noopener">
+              <span class="vnb-text">功理動画</span>
+            </a>
+          </div>
+          <div class="exercise-info">
+            <h4>動作要領</h4>
+            <ul><li>膝を曲げて馬歩の姿勢をとります</li>
+<li>上半身をゆっくり左に傾けます</li>
+<li>次に右に傾け、尾閭を回すようにします</li>
+<li>円を描くように動かします</li></ul>
+          </div>
+          <div class="exercise-effect">
+            <h4>効能</h4>
+            <p>心の興奮を鎮め、精神を安定させます。不眠やイライラの改善、腰の柔軟性向上に効果的です。</p>
+          </div>
+          <div class="exercise-detail">
+            <h4>詳細解説</h4>
+            <p>足を広げて馬歩の姿勢をとります。両手は太ももの上に置きます。頭と上半身をゆっくりと左に傾け、同時に腰を右に押し出します。次に頭を下に向け、右に傾け、腰を左に押し出します。このように上半身を円を描くように回転させます。動作はゆっくりと、リズムよく行います。左右各3〜5回、計6〜10回行います。呼吸は自然に保ちます。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="exercise-card" id="daishiki6">
+        <div class="exercise-card-header" onclick="toggleCard(this)">
+          <span class="exercise-num">第六式</span>
+          <span class="exercise-title">両手攀足固腎腰</span>
+          <span class="exercise-subtitle">腎腰を固める</span>
+          <span class="card-arrow">&#9660;</span>
+        </div>
+        <div class="exercise-card-body">
+          <div class="exercise-img-wrap">
+            <img loading="lazy" src="images/img-09.webp" alt="両手攀足固腎腰">
+          </div>
+          
+          <div class="video-nav-bar">
+            <a class="video-nav-btn guide" href="https://www.youtube.com/watch?v=koAIJ-O5hZI&list=PL82jpyeW9yuhnoA15JarUJzHn6FPCE-nD&index=13" target="_blank" rel="noopener">
+              <span class="vnb-text">指導動画</span>
+            </a>
+            <a class="video-nav-btn theory" href="https://www.youtube.com/watch?v=q0tFbynGOfo&list=PL82jpyeW9yuhnoA15JarUJzHn6FPCE-nD&index=14" target="_blank" rel="noopener">
+              <span class="vnb-text">功理動画</span>
+            </a>
+          </div>
+          <div class="exercise-info">
+            <h4>動作要領</h4>
+            <ul><li>両手を頭上に上げます</li>
+<li>上体を前に倒し、足先に手を伸ばします</li>
+<li>膝はできるだけ伸ばしたままにします</li>
+<li>ゆっくり元の姿勢に戻ります</li></ul>
+          </div>
+          <div class="exercise-effect">
+            <h4>効能</h4>
+            <p>腎臓と腰部の機能を強化し、腰痛の予防・改善に効果的です。下半身の柔軟性も高まります。</p>
+          </div>
+          <div class="exercise-detail">
+            <h4>詳細解説</h4>
+            <p>自然立ちの姿勢から、両手を頭上に高く上げ、全身を引き伸ばすようにします。次に、ゆっくりと上体を前に倒し、両手を足首またはつま先に伸ばします。膝はできるだけ伸ばしたままにしますが、無理のない範囲で行います。前屈した姿勢で3秒ほど保持した後、ゆっくりと元の姿勢に戻ります。この動作を6〜8回繰り返します。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="exercise-card" id="daishiki7">
+        <div class="exercise-card-header" onclick="toggleCard(this)">
+          <span class="exercise-num">第七式</span>
+          <span class="exercise-title">攥拳怒目増気力</span>
+          <span class="exercise-subtitle">握拳して目を大きく開く</span>
+          <span class="card-arrow">&#9660;</span>
+        </div>
+        <div class="exercise-card-body">
+          <div class="exercise-img-wrap">
+            <img loading="lazy" src="images/img-10.webp" alt="攥拳怒目増気力">
+          </div>
+          
+          <div class="video-nav-bar">
+            <a class="video-nav-btn guide" href="https://www.youtube.com/watch?v=ck1fpBhRaJY&list=PL82jpyeW9yuhnoA15JarUJzHn6FPCE-nD&index=15" target="_blank" rel="noopener">
+              <span class="vnb-text">指導動画</span>
+            </a>
+            <a class="video-nav-btn theory" href="https://www.youtube.com/watch?v=G4VDTgRz1S4&list=PL82jpyeW9yuhnoA15JarUJzHn6FPCE-nD&index=16" target="_blank" rel="noopener">
+              <span class="vnb-text">功理動画</span>
+            </a>
+          </div>
+          <div class="exercise-info">
+            <h4>動作要領</h4>
+            <ul><li>馬歩の姿勢をとります</li>
+<li>両手を強く握りしめます</li>
+<li>目を大きく見開き、前方をにらみます</li>
+<li>握りしめた拳をゆっくり開きます</li></ul>
+          </div>
+          <div class="exercise-effect">
+            <h4>効能</h4>
+            <p>全身の気力を増強し、筋力を向上させます。肝臓の機能を活性化し、決断力を養います。</p>
+          </div>
+          <div class="exercise-detail">
+            <h4>詳細解説</h4>
+            <p>足を広げて馬歩の姿勢をとります。両手を腰の脇に置き、ゆっくりと強く握りしめます。目を大きく見開き、前方を力強く見つめます。この時、全身に力を込めますが、呼吸は止めないようにします。5秒ほど保持した後、ゆっくりと拳を開き、力を抜きます。これを5〜7回繰り返します。動作に合わせて腹式呼吸を行います。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="exercise-card" id="daishiki8">
+        <div class="exercise-card-header" onclick="toggleCard(this)">
+          <span class="exercise-num">第八式</span>
+          <span class="exercise-title">背後七顛百病消</span>
+          <span class="exercise-subtitle">踵を上げて百病を消す</span>
+          <span class="card-arrow">&#9660;</span>
+        </div>
+        <div class="exercise-card-body">
+          <div class="exercise-img-wrap">
+            <img loading="lazy" src="images/img-11.webp" alt="背後七顛百病消">
+          </div>
+          
+          <div class="video-nav-bar">
+            <a class="video-nav-btn guide" href="https://www.youtube.com/watch?v=YmFf7NBivSA&list=PL82jpyeW9yuhnoA15JarUJzHn6FPCE-nD&index=17" target="_blank" rel="noopener">
+              <span class="vnb-text">指導動画</span>
+            </a>
+            <a class="video-nav-btn theory" href="https://www.youtube.com/watch?v=BsTd1C8xjw0&list=PL82jpyeW9yuhnoA15JarUJzHn6FPCE-nD&index=18" target="_blank" rel="noopener">
+              <span class="vnb-text">功理動画</span>
+            </a>
+          </div>
+          <div class="exercise-info">
+            <h4>動作要領</h4>
+            <ul><li>両足を肩幅に開いて立ちます</li>
+<li>両手を後ろで組みます</li>
+<li>踵をゆっくり上げます</li>
+<li>踵を下ろし、軽く震動させます</li></ul>
+          </div>
+          <div class="exercise-effect">
+            <h4>効能</h4>
+            <p>全身の経絡を刺激し、気血の巡りを整えます。足裏のツボを刺激し、様々な病気の予防に効果的です。</p>
+          </div>
+          <div class="exercise-detail">
+            <h4>詳細解説</h4>
+            <p>両足を肩幅に開いて自然に立ちます。両手を後ろで組み、胸を張って背筋を伸ばします。ゆっくりと踵を上げ、つま先立ちになります。この時、全身が引き伸ばされる感覚を味わいます。3秒ほど保持した後、踵をストンと下ろし、地面に軽く衝撃を与えます。この衝撃が足裏から全身に伝わることで、経絡が刺激されます。これを6〜8回繰り返します。</p>
+          </div>
+        </div>
+      </div>
+
+</section>
+
+<!-- Video -->
+<section class="video-section" id="video">
+  <h2 class="section-title">八段錦完全版動画</h2>
+  <div style="text-align:center; margin-top:24px;">
+    <a class="video-white-btn" href="https://www.youtube.com/watch?v=RmWVJJfEKho&t=38s" target="_blank" rel="noopener">
+      ▶ 八段錦完全版動画 YouTube
+    </a>
+  </div></section>
+
+<!-- Guidance -->
+<section class="section" id="guidance">
+  <h2 class="section-title">練習のポイント</h2>
+  <div class="guidance-list">
+    <div class="guidance-item">
+      <h4>練習の頻度</h4>
+      <p>毎日1〜2回、朝昼の行いやすい時間帯に行うのが理想的です。一度の練習時間は15〜20分程度が適切です。</p>
+    </div>
+    <div class="guidance-item">
+      <h4>呼吸法</h4>
+      <p>鼻から吸い、鼻から吐く腹式呼吸を基本とします。動作に合わせて自然に呼吸し、息を止めないようにします。</p>
+    </div>
+    <div class="guidance-item">
+      <h4>姿勢と意識</h4>
+      <p>背筋を伸ばし、肩の力を抜きます。目は正面を見つめ、意識を体の内部に向けます（内観）。リラックスを心がけながらも、正しい姿勢を保つことが重要です。</p>
+    </div>
+    <div class="guidance-item">
+      <h4>注意事項</h4>
+      <p>食後1時間以上空けてから行ってください。無理のない範囲で行い、痛みを感じたら中止してください。体調が優れない時は休息を優先しましょう。</p>
+    </div>
+  </div>
+</section>
+
+<!-- Salon -->
+
+<!-- Meridian / 経絡アップ -->
+<section class="section meridian-section" id="meridian">
+  <h2 class="section-title">経絡アップ</h2>
+
+  <div class="meridian-group">
+    <div class="meridian-group-title">一.正経絡</div>
+
+    <div class="meridian-subgroup-title">1.手三陰</div>
+    <div class="meridian-links">
+      <a class="meridian-link" href="https://www.youtube.com/watch?v=3G8ASJl5-po&list=PL0JTOoGKyIi8GJGHWaYx6_kv5JKKM0-un&index=2" target="_blank" rel="noopener">
+        <span class="meridian-play">▶</span><span class="meridian-name">手太陰肺経</span>
+      </a>
+      <a class="meridian-link" href="https://youtube.com/shorts/D2hESDc1HVY" target="_blank" rel="noopener">
+        <span class="meridian-play">▶</span><span class="meridian-name">手厥陰心包経</span>
+      </a>
+      <a class="meridian-link" href="https://youtube.com/shorts/qIzcOxbW1H4" target="_blank" rel="noopener">
+        <span class="meridian-play">▶</span><span class="meridian-name">手少陰心経</span>
+      </a>
+    </div>
+
+    <div class="meridian-subgroup-title">2.手三陽</div>
+    <div class="meridian-links">
+      <a class="meridian-link" href="https://youtube.com/shorts/30wT2KPb0mM?feature=share" target="_blank" rel="noopener">
+        <span class="meridian-play">▶</span><span class="meridian-name">手陽明大腸経</span>
+      </a>
+      <a class="meridian-link" href="https://youtube.com/shorts/8jmrrFiN7jo?feature=share" target="_blank" rel="noopener">
+        <span class="meridian-play">▶</span><span class="meridian-name">手少陽三焦経</span>
+      </a>
+      <a class="meridian-link" href="https://youtube.com/shorts/IFRqnmGIo-g" target="_blank" rel="noopener">
+        <span class="meridian-play">▶</span><span class="meridian-name">手太陽小腸経</span>
+      </a>
+    </div>
+
+    <div class="meridian-subgroup-title">3.足三陰</div>
+    <div class="meridian-links">
+      <a class="meridian-link" href="https://www.youtube.com/watch?v=hPOGi_eVMa4&list=PL0JTOoGKyIi8GJGHWaYx6_kv5JKKM0-un&index=9" target="_blank" rel="noopener">
+        <span class="meridian-play">▶</span><span class="meridian-name">足太陰脾経</span>
+      </a>
+      <a class="meridian-link" href="https://www.youtube.com/watch?v=Wq1MtIjDxPk&list=PL0JTOoGKyIi8GJGHWaYx6_kv5JKKM0-un&index=14" target="_blank" rel="noopener">
+        <span class="meridian-play">▶</span><span class="meridian-name">足厥陰肝経</span>
+      </a>
+      <a class="meridian-link" href="https://www.youtube.com/watch?v=PZWZrfqiw5k&list=PL0JTOoGKyIi8GJGHWaYx6_kv5JKKM0-un&index=11" target="_blank" rel="noopener">
+        <span class="meridian-play">▶</span><span class="meridian-name">足少陰腎経</span>
+      </a>
+    </div>
+
+    <div class="meridian-subgroup-title">4.足三陽</div>
+    <div class="meridian-links">
+      <a class="meridian-link" href="https://www.youtube.com/watch?v=fYkNv2nF8oY&list=PL0JTOoGKyIi8GJGHWaYx6_kv5JKKM0-un&index=6" target="_blank" rel="noopener">
+        <span class="meridian-play">▶</span><span class="meridian-name">足陽明胃経</span>
+      </a>
+      <a class="meridian-link" href="https://www.youtube.com/watch?v=Dkcn9N3vHnw&list=PL0JTOoGKyIi8GJGHWaYx6_kv5JKKM0-un&index=15" target="_blank" rel="noopener">
+        <span class="meridian-play">▶</span><span class="meridian-name">足少陽胆経</span>
+      </a>
+      <a class="meridian-link" href="https://www.youtube.com/watch?v=U5WLlFHSToY&list=PL0JTOoGKyIi8GJGHWaYx6_kv5JKKM0-un&index=10" target="_blank" rel="noopener">
+        <span class="meridian-play">▶</span><span class="meridian-name">足太陽膀胱経</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="meridian-group">
+    <div class="meridian-group-title">二.奇経八脈</div>
+    <div class="meridian-links">
+      <a class="meridian-link" href="https://www.youtube.com/watch?v=i8aKtcODLyM&list=PL0JTOoGKyIi8GJGHWaYx6_kv5JKKM0-un&index=17" target="_blank" rel="noopener">
+        <span class="meridian-play">▶</span><span class="meridian-name">任脈</span>
+      </a>
+      <a class="meridian-link" href="https://www.youtube.com/watch?v=wcgnr8VgtUs&list=PL0JTOoGKyIi8GJGHWaYx6_kv5JKKM0-un&index=16" target="_blank" rel="noopener">
+        <span class="meridian-play">▶</span><span class="meridian-name">督脈</span>
+      </a>
+      <a class="meridian-link" href="https://youtube.com/shorts/IWV5M8WDyRU" target="_blank" rel="noopener">
+        <span class="meridian-play">▶</span><span class="meridian-name">冲脈</span>
+      </a>
+      <a class="meridian-link" href="https://youtube.com/shorts/uzMpOzyORYU" target="_blank" rel="noopener">
+        <span class="meridian-play">▶</span><span class="meridian-name">帯脈</span>
+      </a>
+      <a class="meridian-link" href="https://www.youtube.com/watch?v=6SE7Va7ltJA&list=PL0JTOoGKyIi8GJGHWaYx6_kv5JKKM0-un" target="_blank" rel="noopener">
+        <span class="meridian-play">▶</span><span class="meridian-name">陰跷脈</span>
+      </a>
+      <a class="meridian-link" href="https://www.youtube.com/watch?v=QC6fqOcCqG0&list=PL0JTOoGKyIi8GJGHWaYx6_kv5JKKM0-un&index=13" target="_blank" rel="noopener">
+        <span class="meridian-play">▶</span><span class="meridian-name">陽跷脈</span>
+      </a>
+      <a class="meridian-link" href="https://www.youtube.com/watch?v=z7vexb6r8EA&list=PL0JTOoGKyIi8GJGHWaYx6_kv5JKKM0-un&index=8" target="_blank" rel="noopener">
+        <span class="meridian-play">▶</span><span class="meridian-name">陰維脈</span>
+      </a>
+      <a class="meridian-link" href="https://www.youtube.com/watch?v=kuCHeHaLV2A&list=PL0JTOoGKyIi8GJGHWaYx6_kv5JKKM0-un&index=3" target="_blank" rel="noopener">
+        <span class="meridian-play">▶</span><span class="meridian-name">陽維脈</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="salon-section" id="salon">
+  <h2 class="section-title">サロン活動情報</h2>
+  <div class="salon-card">
+    <div class="salon-card-header">八段錦講演会情報</div>
+    <div class="salon-event">
+      <span class="salon-event-badge"> upcoming </span>
+      <div class="salon-event-title">八段錦気功講演会</div>
+      <div class="salon-event-row">
+        <span class="row-icon">&#128197;</span>
+        <span class="row-text"><strong>日時：</strong>2026年7月19日（日）10:00〜</span>
+      </div>
+      <div class="salon-event-row">
+        <span class="row-icon">&#128205;</span>
+        <span class="row-text"><strong>会場：</strong>東区東桜コミュニティセンター</span>
+      </div>
+      <div class="salon-event-row">
+        <span class="row-icon">&#127908;</span>
+        <span class="row-text"><strong>講演者：</strong>清水明</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-title">健身気功八段錦館</div>
+  <p>伝統の知恵で心身を健やかに</p>
+  <p style="margin-top:8px; opacity:0.6;">&copy; 2025 健身気功八段錦館 All Rights Reserved.</p>
+</footer>
+
+<button class="scroll-top" id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">&#9650;</button>
+
+<script>
+function toggleCard(el) {
+  var card = el.parentElement;
+  card.classList.toggle('open');
+}
+
+// Scroll top button
+window.addEventListener('scroll', function() {
+  var btn = document.getElementById('scrollTopBtn');
+  btn.style.display = window.scrollY > 400 ? 'block' : 'none';
+});
+
+// Active nav highlight
+var sections = ['about','exercises','video','guidance','salon'];
+var map = { about:'概要', exercises:'功法', video:'動画', guidance:'指導', salon:'サロン' };
+window.addEventListener('scroll', function() {
+  var scrollY = window.scrollY + 80;
+  var current = '';
+  for (var i = 0; i < sections.length; i++) {
+    var sec = document.getElementById(sections[i]);
+    if (sec && sec.offsetTop <= scrollY) current = sections[i];
+  }
+  var btns = document.querySelectorAll('.top-nav-btn');
+  for (var j = 0; j < btns.length; j++) {
+    btns[j].classList.toggle('active', btns[j].getAttribute('data-sec') === current);
+  }
+});
+</script>
+
+</body>
+</html>
